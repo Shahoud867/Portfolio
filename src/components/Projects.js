@@ -79,8 +79,7 @@ const Projects = () => {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.2 }}
-              className="interactive group cursor-pointer"
-              data-cursor-text="Explore"
+              className="group cursor-pointer"
               onClick={() => handleProjectClick(project)}
             >
               <div className="glass-effect rounded-2xl p-6 h-full hover:scale-105 transition-all duration-300 border border-gray-700 hover:border-lavender-500">
@@ -168,8 +167,7 @@ const Projects = () => {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="interactive flex items-center gap-2 px-6 py-3 bg-lavender-500 hover:bg-lavender-600 rounded-lg transition-colors text-white no-underline"
-                    data-cursor-text="View"
+                    className="flex items-center gap-2 px-6 py-3 bg-lavender-500 hover:bg-lavender-600 rounded-lg transition-colors text-white no-underline"
                   >
                     <Github className="w-5 h-5" />
                     View Code
@@ -178,8 +176,7 @@ const Projects = () => {
                     href={selectedProject.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="interactive flex items-center gap-2 px-6 py-3 border border-lavender-500 text-lavender-400 hover:bg-lavender-500 hover:text-white rounded-lg transition-colors no-underline"
-                    data-cursor-text="Demo"
+                    className="flex items-center gap-2 px-6 py-3 border border-lavender-500 text-lavender-400 hover:bg-lavender-500 hover:text-white rounded-lg transition-colors no-underline"
                   >
                     <ExternalLink className="w-5 h-5" />
                     Live Demo

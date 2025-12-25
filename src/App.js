@@ -1,6 +1,5 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import CustomCursor from './components/CustomCursor';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 
@@ -26,7 +25,6 @@ function App() {
         Skip to main content
       </a>
       <PerformanceMonitor />
-      <CustomCursor />
       <Navigation />
       <main id="main-content">
         {/* Example: <img src="..." alt="Descriptive text about the image content" /> */}

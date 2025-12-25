@@ -57,8 +57,7 @@ const Certificates = () => {
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="interactive px-4 py-2 bg-lavender-500 hover:bg-lavender-600 rounded-lg text-white font-semibold transition-colors text-sm mt-2"
-                  data-cursor-text="View"
+                  className="px-4 py-2 bg-lavender-500 hover:bg-lavender-600 rounded-lg text-white font-semibold transition-colors text-sm mt-2"
                 >
                   View Certificate
                 </a>

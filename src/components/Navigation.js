@@ -77,12 +77,11 @@ const Navigation = () => {
               <button
                 key={section.id}
                 onClick={() => scrollToSection(section.id)}
-                className={`interactive text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:ring-offset-2 focus:ring-offset-black rounded-sm px-2 py-1 ${
+                className={`text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-lavender-400 focus:ring-offset-2 focus:ring-offset-black rounded-sm px-2 py-1 ${
                   activeSection === section.id 
                     ? 'text-lavender-400' 
                     : 'text-gray-300 hover:text-white'
                 }`}
-                data-cursor-text="Navigate"
               >
                 {section.label}
               </button>

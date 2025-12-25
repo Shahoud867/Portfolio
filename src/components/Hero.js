@@ -19,7 +19,7 @@ import ProfilePicture from './ProfilePicture';
     }, [currentIndex, fullText]);
 
     return (
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-indigo-950 to-gray-900 text-white overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center bg-gray-900 text-white overflow-hidden pt-20">
         {/* Futuristic animated mesh background */}
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <svg width="100%" height="100%" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
@@ -82,54 +82,18 @@ import ProfilePicture from './ProfilePicture';
           >
             <button 
               onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="interactive px-8 py-4 bg-lavender-500 hover:bg-lavender-600 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 animate-glow"
-              data-cursor-text="Explore"
+              className="px-8 py-4 bg-lavender-500 hover:bg-lavender-600 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 animate-glow"
             >
               View My Work
             </button>
             <button 
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="interactive px-8 py-4 border-2 border-lavender-500 text-lavender-400 hover:bg-lavender-500 hover:text-white rounded-lg font-semibold transition-all duration-300"
-              data-cursor-text="Connect"
+              className="px-8 py-4 border-2 border-lavender-500 text-lavender-400 hover:bg-lavender-500 hover:text-white rounded-lg font-semibold transition-all duration-300"
             >
               Get In Touch
             </button>
           </motion.div>
         </div>
-
-        {/* Floating particles for extra depth */}
-        <div className="absolute inset-0 pointer-events-none z-0">
-          {[...Array(12)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-lavender-400 rounded-full opacity-20"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -40, 0],
-                opacity: [0.2, 0.7, 0.2],
-              }}
-              transition={{
-                duration: 5 + Math.random() * 2,
-                repeat: Infinity,
-                delay: Math.random() * 3,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <div className="w-6 h-10 border-2 border-lavender-400 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-lavender-400 rounded-full mt-2 animate-pulse"></div>
-          </div>
-        </motion.div>
       </section>
     );
   };

@@ -86,17 +86,16 @@ const Contact = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Contact Form */}
+        <div className="grid lg:grid-cols-2 gap-12 items-stretch">
+          {/* Left Column - Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, amount: 0.5 }}
-            className="interactive group"
-            data-cursor-text="Fill Form"
+            className="group h-full"
           >
-            <div className="glass-effect rounded-2xl p-8 border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-[1.02]">
+            <div className="glass-effect rounded-2xl p-8 border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-[1.02] h-full flex flex-col">
               <div className="flex items-center mb-6">
                 <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-lavender-500 to-purple-500 flex items-center justify-center mr-4">
                   <Send className="w-5 h-5 text-white" />
@@ -122,8 +121,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     aria-label="Your name"
-                    className="interactive w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-lavender-500 focus:outline-none transition-all duration-300 text-white placeholder-gray-400"
-                    data-cursor-text="Type"
+                    className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-lavender-500 focus:outline-none transition-all duration-300 text-white placeholder-gray-400"
                     placeholder="Your full name"
                   />
                 </div>
@@ -140,8 +138,7 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     aria-label="Your email address"
-                    className="interactive w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-lavender-500 focus:outline-none transition-all duration-300 text-white placeholder-gray-400"
-                    data-cursor-text="Type"
+                    className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-lavender-500 focus:outline-none transition-all duration-300 text-white placeholder-gray-400"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -158,8 +155,7 @@ const Contact = () => {
                     required
                     rows={5}
                     aria-label="Your message"
-                    className="interactive w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-lavender-500 focus:outline-none transition-all duration-300 resize-none text-white placeholder-gray-400"
-                    data-cursor-text="Type"
+                    className="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-lavender-500 focus:outline-none transition-all duration-300 resize-none text-white placeholder-gray-400"
                     placeholder="Tell me about your project or idea..."
                   />
                 </div>
@@ -167,8 +163,7 @@ const Contact = () => {
                 <motion.button
                   type="submit"
                   disabled={isSubmitting || submitted}
-                  className="interactive w-full py-4 bg-lavender-500 hover:bg-lavender-600 disabled:bg-gray-600 text-white font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-3 hover:scale-[1.02]"
-                  data-cursor-text={submitted ? "Sent!" : "Send"}
+                  className="w-full py-4 bg-lavender-500 hover:bg-lavender-600 disabled:bg-gray-600 text-white font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-3 hover:scale-[1.02]"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
@@ -196,118 +191,124 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Contact Info & Social Links */}
+          {/* Right Column - Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, amount: 0.5 }}
-            className="space-y-8"
+            className="h-full"
           >
             {/* Contact Information */}
-            <div className="glass-effect rounded-2xl p-8 border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-[1.02]">
-              <div className="flex items-center mb-6">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-green-500 to-teal-500 flex items-center justify-center mr-4">
-                  <Mail className="w-5 h-5 text-white" />
+            <div className="glass-effect rounded-2xl p-8 border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-[1.02] h-full flex flex-col justify-between">
+              <div>
+                <div className="flex items-center mb-6">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-green-500 to-teal-500 flex items-center justify-center mr-4">
+                    <Mail className="w-5 h-5 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white">Get In Touch</h3>
                 </div>
-                <h3 className="text-2xl font-bold text-white">Get In Touch</h3>
-              </div>
 
-              <div className="space-y-4 mb-8">
-                {contactInfo.map((info, index) => (
-                  <motion.div
-                    key={info.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-center gap-4 p-3 rounded-lg bg-gray-800/50 border border-gray-700"
-                  >
-                    <info.icon className="w-5 h-5 text-lavender-400" />
-                    <div>
-                      <div className="text-sm text-gray-400">{info.label}</div>
-                      <div className="text-white font-medium">{info.value}</div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-lg mb-6">
-                <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-green-400 font-medium">Available for new opportunities</span>
-              </div>
-
-              <motion.a
-                href="/resume.pdf"
-                download="Shahoud_Shahid_Resume.pdf"
-                className="interactive flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-lavender-500 to-purple-500 hover:from-lavender-600 hover:to-purple-600 text-white rounded-lg transition-all duration-300 font-semibold hover:scale-[1.02] w-full justify-center"
-                data-cursor-text="Download"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Download className="w-5 h-5" />
-                Download Resume
-              </motion.a>
-            </div>
-
-            {/* Social Links */}
-            <div className="glass-effect rounded-2xl p-8 border border-gray-700 hover:border-lavender-500 transition-all duration-300">
-              <h4 className="font-bold text-xl mb-6 text-white">Connect With Me</h4>
-              <div className="grid grid-cols-3 gap-4">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`interactive group flex flex-col items-center p-4 glass-effect rounded-xl border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-105`}
-                    data-cursor-text={social.label}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    whileTap={{ scale: 0.95 }}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    viewport={{ once: true, amount: 0.5 }}
-                  >
-                    <div
-                      className={`w-12 h-12 rounded-lg bg-gradient-to-r ${social.gradient} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
+                <div className="space-y-4 mb-8">
+                  {contactInfo.map((info, index) => (
+                    <motion.div
+                      key={info.label}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                      className="flex items-center gap-4 p-3 rounded-lg bg-gray-800/50 border border-gray-700"
                     >
-                      <social.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
-                      {social.label}
-                    </span>
-                  </motion.a>
-                ))}
+                      <info.icon className="w-5 h-5 text-lavender-400" />
+                      <div>
+                        <div className="text-sm text-gray-400">{info.label}</div>
+                        <div className="text-white font-medium">{info.value}</div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-lg mb-6">
+                  <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                  <span className="text-green-400 font-medium">Available for new opportunities</span>
+                </div>
+
+                <motion.a
+                  href="/resume.pdf"
+                  download="Shahoud_Shahid_Resume.pdf"
+                  className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-lavender-500 to-purple-500 hover:from-lavender-600 hover:to-purple-600 text-white rounded-lg transition-all duration-300 font-semibold hover:scale-[1.02] w-full justify-center"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <Download className="w-5 h-5" />
+                  Download Resume
+                </motion.a>
               </div>
             </div>
+          </motion.div>
+        </div>
 
-            {/* Fun Fact */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="glass-effect rounded-2xl p-8 border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-[1.02]"
-            >
-              <div className="flex items-center mb-4">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center mr-4">
-                  <span className="text-white text-lg">☕</span>
-                </div>
-                <h4 className="font-bold text-lg text-lavender-400">Fun Fact</h4>
-              </div>
-              <p className="text-gray-300 leading-relaxed">
-                I've processed over 50TB of data and built models that have impacted millions of users. Coffee
-                consumption: ~3 cups per breakthrough!
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["50TB+ Data", "1M+ Users", "3 Cups Coffee"].map((stat) => (
-                  <span key={stat} className="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-sm">
-                    {stat}
+        {/* Bottom Row - Equal Height Boxes */}
+        <div className="grid lg:grid-cols-2 gap-12 mt-12">
+          {/* Social Links */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            viewport={{ once: true, amount: 0.5 }}
+            className="glass-effect rounded-2xl p-6 border border-gray-700 hover:border-lavender-500 transition-all duration-300"
+          >
+            <h4 className="font-bold text-lg text-lavender-400 mb-4">Connect With Me</h4>
+            <div className="grid grid-cols-3 gap-3">
+              {socialLinks.map((social, index) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group flex flex-col items-center p-3 glass-effect rounded-xl border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-105`}
+                  whileHover={{ scale: 1.05, y: -3 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <div
+                    className={`w-10 h-10 rounded-lg bg-gradient-to-r ${social.gradient} flex items-center justify-center mb-2 group-hover:scale-110 transition-transform duration-300`}
+                  >
+                    <social.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="text-xs text-gray-400 group-hover:text-white transition-colors">
+                    {social.label}
                   </span>
-                ))}
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Open to Opportunities */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            viewport={{ once: true, amount: 0.5 }}
+            className="glass-effect rounded-2xl p-6 border border-gray-700 hover:border-lavender-500 transition-all duration-300 hover:scale-[1.02]"
+          >
+            <div className="flex items-center mb-4">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center mr-4">
+                <span className="text-white text-lg">💼</span>
               </div>
-            </motion.div>
+              <h4 className="font-bold text-lg text-lavender-400">Open to Opportunities</h4>
+            </div>
+            <p className="text-gray-300 leading-relaxed text-sm mb-4">
+              Currently exploring roles in Data Science, ML Engineering, and AI Research. 
+              Open to full-time positions, consulting, and collaborative projects.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {["Full-Time", "Remote-Friendly", "Contract"].map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
