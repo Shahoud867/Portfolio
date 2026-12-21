@@ -22,5 +22,5 @@ const AdReport=(()=>{
    else if(c.cpr&&c.cprOld&&c.cpr>1.3*c.cprOld&&c.now.spend>=.1*n.spend)notes.push(`${c.name} got ${ch(c.cpr,c.cprOld)}% more expensive per result.`);
    else if(c.cpr&&avg&&c.cpr<.7*avg&&c.now.results>=5&&c.now.spend<.35*n.spend)notes.push(`${c.name} is your cheapest source of results at ${M(c.cpr)} each, with only ${Math.round(c.now.spend/n.spend*100)}% of the spend.`)}
   return{end,start:end-6*D,now:n,old:o,campaigns:cs,cpr,cprOld:cprO,notes:notes.slice(0,4),hasOld:old.length>0,money:M,ch}}
- return{read,build}})();
+ return{read,build,parse}})();
 if(typeof module!='undefined')module.exports=AdReport;

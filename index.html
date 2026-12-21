@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shahoud Shahid, automation for small businesses</title>
-<meta name="description" content="Working examples: personalized books made from Shopify orders, text follow-up for service companies, and weekly ad reports. Fixed prices.">
+<meta name="description" content="Working examples: personalized books made from Shopify orders, text follow-up for service companies, weekly ad reports and customer list clean-up. Fixed prices.">
 <link rel="icon" href="first.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -28,8 +28,11 @@ video{width:100%;border-radius:14px;display:block;background:#000}ul{padding-lef
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.kpi b{display:block;font:700 clamp(23px,2.8vw,34px)/1.1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}.kpi span{font-size:14px;display:block}
 .notes{background:var(--star);border-radius:12px;padding:12px 16px 14px;margin:0;list-style:none}.notes li{margin:4px 0}
 .bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:7px 0;font-size:15px}.bar i{display:block;height:16px;border-radius:4px;background:var(--deep);min-width:3px}.bar i.g{background:#d9482b}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,52px);margin-top:26px}.price strong{display:block;font:700 34px/1.1 "Baloo 2",sans-serif;margin:8px 0 2px}
+.price{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:26px}.price strong{display:block;font:700 34px/1.1 "Baloo 2",sans-serif;margin:8px 0 2px}
 .err{color:#a32512;font-weight:600}footer{font-size:15px}
+.list{background:#fff;color:var(--ink);border-radius:20px;padding:18px;overflow-x:auto}.list table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}.list th,.list td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;white-space:nowrap}.list tr+tr td{border-top:1px solid #d5dfe1}.list td.ck{background:var(--star);padding-left:8px;white-space:normal;min-width:150px}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}.tick input{width:22px;height:22px;accent-color:var(--star)}
+@media(max-width:1060px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.two,.deep .two,.price{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.maker{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -68,15 +71,24 @@ video{width:100%;border-radius:14px;display:block;background:#000}ul{padding-lef
 <div><label for="csv">Your export files (CSV, split by day)</label><input id="csv" type="file" accept=".csv,.tsv,.txt" multiple style="font:16px Figtree;max-width:100%;padding:10px 0"><div class="row" style="margin-top:8px"><button class="btn line" id="print" type="button">Print or save as PDF</button></div><p id="msg" class="small" role="status">Showing sample data for an invented shop.</p></div></div>
 <div class="rep" id="rep" style="margin-top:26px"></div></div></section>
 
+<section class="band deep" id="list"><div class="in two"><div><h2>Clean a messy customer list</h2>
+<p>Add a CSV with names, emails and phone numbers. It joins repeated customers, fixes capital letters and spaces, and marks what a person should check. Nothing is thrown away: a second phone number goes in the Check column.</p>
+<label for="lf">Your list (CSV, column names in the first row)</label><input id="lf" type="file" accept=".csv,.tsv,.txt" style="font:16px Figtree;max-width:100%;padding:10px 0">
+<label class="tick"><input type="checkbox" id="us" checked>Write phones the US and Canada way</label>
+<div class="row" style="margin-top:8px"><button class="btn" id="ldl" type="button">Download the clean list</button></div>
+<p class="small">Your file stays on your computer. Keep your original file too.</p></div>
+<div><p id="lm" role="status" style="margin:0 0 12px"></p><div class="list" id="lt" tabindex="0" role="region" aria-label="First rows of the clean list"></div></div></div></section>
+
 <section class="band star" id="prices"><div class="in"><h2>Fixed prices, and you see it work before you pay for the first step</h2>
 <div class="price"><div><h3>Personalized books</h3><strong>$420</strong>First step $60: one test order from your store to Lulu's sandbox. It comes off the full price.</div>
 <div><h3>Text follow-up</h3><strong>$250</strong>All three workflows. Or start with missed-call text-back for $70. Care is $45 a month, optional.</div>
-<div><h3>Weekly ad report</h3><strong>$90</strong>The report above with your logo and your columns, for one business. Agencies with many clients: ask me for a price.</div></div>
+<div><h3>Weekly ad report</h3><strong>$90</strong>The report above with your logo and your columns, for one business. Agencies with many clients: ask me for a price.</div>
+<div><h3>List clean-up</h3><strong>$50</strong>One list of up to 5,000 rows. I check the marked rows with you and match your import format, such as Shopify or Mailchimp.</div></div>
 <p>Something else that wastes your time each week? Send me one real example and I'll tell you honestly if I can automate it, and what it costs.</p>
 <div class="row"><a class="btn" style="background:var(--ink);color:#fff" href="mailto:shahoudshahid652@gmail.com?subject=A%20job%20for%20you">shahoudshahid652@gmail.com</a></div></div></section>
 
 <footer class="band deep" style="padding-block:28px"><div class="in">I build with AI tools and test every part before handing it over. The story and drawings are original.</div></footer>
-<script src="report.js"></script>
+<script src="report.js"></script><script src="clean.js"></script>
 <script>{
 const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d',{willReadFrequently:true});
 $('page').innerHTML=['The falling star','In the garden','Up we go!','The wise owl','Across the sea','Turtle Island','The kind dragon','Snowy mountains','Blast off!','Home again'].map((t,i)=>`<option value="${i}">${t}</option>`).join('');
@@ -100,6 +112,12 @@ for(let i=0;i<14;i++)for(const[s,c,sp,cl,a,b]of S){const w=1+.12*Math.sin(i*1.7+
 show(AdReport.build(rows));
 $('csv').onchange=async e=>{const all=[],w=[];try{for(const f of e.target.files){const r=AdReport.read(await f.text(),f.name);all.push(...r.rows);w.push(`${r.src}: ${r.rows.length} rows${r.bad?`, ${r.bad} skipped because the date was unclear`:''}`)}if(!all.length)return;show(AdReport.build(all));$('msg').className='small';$('msg').textContent='Your data. '+w.join('. ')+'.'}catch(x){$('msg').className='small err';$('msg').textContent=x.message}};
 $('print').onclick=()=>print();
+// list cleaner
+let raw='Name,Email,Phone\nANNA LEE,Anna.Lee@example.com ,\nAnna Lee,anna.lee@example.com,555 201 3344\ntom  mckay,tom@gmial.com,5552017788\nRosa Diaz,rosa@example.com,(555) 201-9000\nrosa diaz,rosa@example.com,555-201-9111\nBen Ito,ben.example.com,555 201 4',own=false,done;
+function tidy(){try{done=ListCleaner.clean(raw,{us:$('us').checked});const t=done.table,p=(n,w)=>n.toLocaleString('en-US')+' '+w+(n==1?'':'s');$('lm').className='';$('lm').textContent=`${own?'Your list':'Sample list'}: ${p(done.rows,'row')} became ${p(done.left,'customer')}. ${p(done.fixed,'cell')} tidied, ${p(done.flagged,'row')} to check.`;
+ $('lt').innerHTML=`<table><thead><tr>${t[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.slice(1,9).map(r=>`<tr>${r.map((v,i)=>`<td${v&&i==r.length-1?' class="ck"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;$('ldl').disabled=false}catch(x){done=null;$('ldl').disabled=true;$('lt').innerHTML='';$('lm').textContent=x.message}}
+$('lf').onchange=async e=>{const f=e.target.files[0];if(!f)return;raw=await f.text();own=true;tidy()};$('us').onchange=tidy;
+$('ldl').onclick=()=>{if(!done)return;const a=document.createElement('a');a.download='clean-list.csv';a.href=URL.createObjectURL(new Blob([done.csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};tidy();
 }</script>
 <script src="brython.min.js" defer></script>
 <script>addEventListener('load',()=>fetch('book.py').then(r=>r.text()).then(t=>{__BRYTHON__.runPythonSource(t,'book')}).catch(()=>{}));</script>
