@@ -68,7 +68,7 @@ const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?n%2?s[n>>1]:(s
 const sum=m=>{let s=0;for(const v of m.values())s+=v;return s};
 const near=(a,b,rel=.01,abs=.011)=>Math.abs(a-b)<=Math.max(abs,rel*Math.max(Math.abs(a),Math.abs(b)));
 const S='\u0001';
-let ZG=.4;export const setZG=v=>ZG=v;
+
 export function diagnose(A,B,metric='cost'){
   const useDay=A.has.date&&B.has.date,useCamp=A.has.campaign&&B.has.campaign;
   if(!useDay&&!useCamp)throw Error('Both files need a date column or a campaign column.');
@@ -105,7 +105,7 @@ export function diagnose(A,B,metric='cost'){
     if(y.length){const s=new Set(y);apply('campExtra',mapv(b,(v,q)=>s.has(C(q))?null:v),{camps:y.map(c=>label.get(c)||'(no name)')})}}
 
   if(useDay){const da=[...new Set([...a].filter(([,v])=>v).map(([q])=>D(q)))].sort((x,y)=>x-y),db=[...new Set([...b].filter(([,v])=>v).map(([q])=>D(q)))].sort((x,y)=>x-y),sa=new Set(da),sb=new Set(db);
-    if(da.length&&db.length){const lo=Math.max(da[0],db[0]),hi=Math.min(da.at(-1),db.at(-1)),inR=d=>d>=lo&&d<=hi;
+    if(da.length&&db.length){const lo=Math.max(da[0],db[0]),hi=Math.min(da[da.length-1],db[db.length-1]),inR=d=>d>=lo&&d<=hi;
       const add=(id,days,from)=>{if(!days.length)return;const s=new Set(days),next=new Map(b);for(const q of new Set([...a.keys(),...b.keys()]))if(s.has(D(q))){if(from==='a'){if(a.has(q)){next.set(q,a.get(q));filled.add(q)}}else next.delete(q)}apply(id,next,{days})};
       const miss=da.filter(d=>!sb.has(d)),extra=db.filter(d=>!sa.has(d));
       if(lo>hi){add('range',da,'a');add('range',db,'b')}else{
@@ -125,7 +125,7 @@ export function diagnose(A,B,metric='cost'){
   if(useDay){const real=m=>new Map([...m].filter(([q])=>!filled.has(q))),x=daily(real(a)),y=daily(real(b)),days=[...x.keys()].filter(d=>x.has(d-1)&&x.has(d+1)&&y.has(d));
     if(days.length>=6&&share(b,r0,.01)<.5){let best=null;for(const dir of[1,-1]){let n=0,m=0;const rr=[...y.values()].reduce((p,q)=>p+q,0)/[...x.values()].reduce((p,q)=>p+q,0)||1,sc=Math.abs(rr-1)<.05?1:rr;
           for(const d of days){const u=x.get(d+dir)-x.get(d),w=y.get(d)/sc-x.get(d);n+=u*w;m+=u*u}const f=n/m;if(!(f>.02&&f<.7))continue;let e=0,e0=0;for(const d of days){const p=x.get(d)+f*(x.get(d+dir)-x.get(d));e+=(y.get(d)/sc-p)**2;e0+=(y.get(d)/sc-x.get(d))**2}const gain=1-e/e0;if(!best||gain>best.gain)best={dir,f,gain,sc}}
-      if(best&&best.gain>ZG){const next=new Map(b);for(const[q,v]of a)if(!filled.has(q))next.set(q,v*best.sc);apply('zone',next,{share:best.f,dir:best.dir,gain:best.gain});r0=base()}}}
+      if(best&&best.gain>.4){const next=new Map(b);for(const[q,v]of a)if(!filled.has(q))next.set(q,v*best.sc);apply('zone',next,{share:best.f,dir:best.dir,gain:best.gain});r0=base()}}}
 
   // 7. every row bigger or smaller by the same factor
   r0=base();if(Math.abs(r0-1)>.004&&share(b,r0,.01)>=.6)apply('factor',mapv(b,(v,q)=>filled.has(q)?v:v/r0),{factor:r0});
