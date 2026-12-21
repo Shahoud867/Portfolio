@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try the tools, by Shahoud Shahid</title>
+<meta name="description" content="Working examples: personalized books made from Shopify orders, text follow-up for service companies, weekly ad reports and customer list clean-up. Fixed prices.">
+<link rel="icon" href="/Portfolio/icon.svg" type="image/svg+xml"><link rel="canonical" href="https://shahoud867.github.io/Portfolio/tools/"><meta property="og:title" content="Try the tools, by Shahoud Shahid"><meta property="og:description" content="Make a coloring book page, read your ad spend, clean a customer list. Free, in your browser."><meta property="og:image" content="https://shahoud867.github.io/Portfolio/share.jpg"><meta name="twitter:card" content="summary_large_image">
+
+<style>
+@font-face{font-family:Anybody;src:url(/Portfolio/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}@font-face{font-family:Schibsted;src:url(/Portfolio/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}:root{color-scheme:light;--deep:#2331dd;--star:#ffb21a;--grass:#cfe0ff;--ink:#11123a;--paper:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Schibsted,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anybody,Schibsted,sans-serif;line-height:1;font-weight:850;font-stretch:108%;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(35px,5vw,54px)}h2{font-size:clamp(29px,3.6vw,42px)}h3{font-size:22px}
+p{margin:14px 0 0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(38px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.deep{background:var(--deep);color:#fff}.grass{background:var(--grass)}.star{background:var(--star)}
+.deep .two{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(26px,4vw,56px)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:7px;border:0;background:var(--star);color:var(--ink);font:600 17px Schibsted,sans-serif;text-decoration:none;cursor:pointer}.btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px}.star :focus-visible,.grass :focus-visible,.btn:focus-visible{outline-color:var(--ink)}
+.maker{background:#fff;color:var(--ink);border-radius:10px;padding:16px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:center}
+.sheet{position:relative;aspect-ratio:630/810}.sheet canvas,.sheet img{position:absolute;inset:0;width:100%;height:100%;border-radius:8px}.sheet canvas{cursor:crosshair;touch-action:manipulation}
+label{display:block;font-weight:600;font-size:15px;margin-top:10px}label:first-child{margin-top:0}
+select,input[type=text]{width:100%;min-height:44px;font:16px Schibsted,sans-serif;color:var(--ink);background:#fff;border:2px solid #b9c9cd;border-radius:10px;padding:0 10px;margin-top:3px}
+.pens{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.pens button{width:44px;height:44px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 1px #9fb2b7;cursor:pointer;padding:0}.pens button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.small{font-size:15px}.name{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font:850 17px Anybody,sans-serif}
+video{width:100%;border-radius:10px;display:block;background:#000}ul{padding-left:20px;margin:14px 0 0}li{margin:5px 0}
+.rep{background:#fff;border-radius:10px;padding:clamp(16px,2.6vw,30px);box-shadow:0 0 0 2px var(--ink)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.kpi b{display:block;font:850 clamp(23px,2.8vw,34px)/1.1 Anybody,sans-serif;font-variant-numeric:normal}.kpi span{font-size:14px;display:block}
+.notes{background:var(--star);border-radius:12px;padding:12px 16px 14px;margin:0;list-style:none}.notes li{margin:4px 0}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:7px 0;font-size:15px}.bar i{display:block;height:16px;border-radius:4px;background:var(--deep);min-width:3px}.bar i.g{background:#d9482b}.bar span:last-child{text-align:right;font-variant-numeric:normal}
+.price{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:26px}.price strong{display:block;font:850 34px/1.1 Anybody,sans-serif;margin:8px 0 2px}
+.err{color:#a32512;font-weight:600}footer{font-size:15px}
+.list{background:#fff;color:var(--ink);border-radius:10px;padding:18px;overflow-x:auto}.list table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}.list th,.list td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;white-space:nowrap}.list tr+tr td{border-top:1px solid #d5dfe1}.list td.ck{background:var(--star);padding-left:8px;white-space:normal;min-width:150px}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}.tick input{width:22px;height:22px;accent-color:var(--star)}
+@media(max-width:1060px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.two,.deep .two,.price{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.maker{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body>*:not(#ads){display:none}#ads .noprint{display:none}#ads{background:#fff;padding:0}.two{display:block}}
+nav{position:absolute;z-index:5;top:16px;right:max(5vw,18px);display:flex;gap:2px;background:#fff;color:var(--ink);border-radius:8px;padding:4px}nav a{text-decoration:none;font-weight:600;font-size:16px;padding:9px 14px}nav a.go{background:var(--ink);color:#fff;border-radius:5px}.who{position:absolute;top:29px;left:max(5vw,18px);color:#fff;font-weight:700;text-decoration:none;z-index:4}header.band{padding-top:110px}@media(max-width:640px){nav a:not(.go):not(.w){display:none}}</style></head><body><a class="who" href="/Portfolio/">Shahoud Shahid</a><nav aria-label="Main"><a class="w" href="/Portfolio/#work">Work</a><a href="/Portfolio/#services">Services</a><a class="go" href="mailto:shahoudshahid652@gmail.com?subject=A%20job%20for%20you">Email me</a></nav>
+<header class="band deep" id="books"><div class="in two">
+<div><h1>Try before you pay</h1>
+<p>These tools run in your browser. This one makes a children's coloring book from an order. Change the child, then tap the picture to color it.</p>
+<div class="row"><a class="btn" href="mailto:shahoudshahid652@gmail.com?subject=A%20job%20for%20you">Email me a job</a><a class="btn line" href="/Portfolio/#services">See prices</a></div></div>
+<div class="maker"><div class="sheet"><img id="wait" src="/Portfolio/first.png" alt="Coloring page of a girl and a dog waving at a falling star through a window"><canvas id="c" width="1260" height="1620" role="img" aria-label="Your coloring page. Tap an area to color it." hidden></canvas><div class="name" id="nm">Maya and the Lost Star</div></div>
+<div><label for="who">Child's name</label><input type="text" id="who" maxlength="16" value="Maya" autocomplete="off">
+<label for="hair">Hair</label><select id="hair"><option value="long">Long</option><option value="curly">Curly</option><option value="short">Short</option><option value="ponytail">Ponytail</option><option value="puffs">Puffs</option></select>
+<label for="pet">Friend</label><select id="pet"><option value="dog">Dog</option><option value="cat">Cat</option><option value="rabbit">Rabbit</option></select>
+<label for="page">Page</label><select id="page"></select>
+<label for="p0">Color</label><div class="pens" id="pens"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="save" type="button">Save page</button></div></div></div>
+</div></header>
+
+<section class="band"><div class="in two">
+<div><h2>Personalized books, printed from Shopify orders</h2>
+<p>The customer picks a name and a look in your store. The program makes a 24-page inside file and a cover at the size the printer Lulu asks for, sends the order, and puts the tracking number back in Shopify.</p>
+<ul><li>The same order can't be printed twice, even if the connection drops</li><li>A wrong name or missing address is stopped before printing</li><li>No monthly personalization app is needed</li></ul>
+<p class="small">Tested with simulated Shopify and Lulu accounts. The first step of any job is a test in Lulu's free sandbox.</p></div>
+<div><img src="/Portfolio/book.jpg" alt="Sample cover and six inside pages of Maya and the Lost Star" style="width:100%;height:auto;border-radius:10px;display:block" loading="lazy" width="1500" height="830"><div class="row"><a class="btn" href="/Portfolio/sample-book.pdf" target="_blank" rel="noopener">Open the sample book</a></div></div>
+</div></section>
+
+<section class="band grass" id="texts"><div class="in two">
+<div><video controls preload="none" poster="/Portfolio/n8n-demo.jpg" src="/Portfolio/n8n-demo.mp4" aria-label="One minute demo of four n8n workflows sending texts"></video></div>
+<div><h2>Text follow-up for service companies</h2>
+<p>Missed calls get a text back in seconds. Quiet quotes get up to three friendly reminders, which stop when the customer replies, books or says STOP. Appointments get a reminder the day before.</p>
+<p>It runs in your own n8n and Twilio accounts, so you own all of it.</p>
+<p class="small">28 of 28 tests passed. The text service in the video is simulated, so no real phone was messaged.</p></div>
+</div></section>
+
+<section class="band" id="ads"><div class="in"><div class="two noprint" style="align-items:end"><div><h2>Know which ad to check on Monday</h2><p>Add your daily exports from Google Ads and Meta Ads. Your files stay on your computer: this page reads them in your browser and sends nothing.</p></div>
+<div><label for="csv">Your export files (CSV, split by day)</label><input id="csv" type="file" accept=".csv,.tsv,.txt" multiple style="font:16px Schibsted;max-width:100%;padding:10px 0"><div class="row" style="margin-top:8px"><button class="btn line" id="print" type="button">Print or save as PDF</button></div><p id="msg" class="small" role="status">Showing sample data for an invented shop.</p></div></div>
+<div class="rep" id="rep" style="margin-top:26px"></div></div></section>
+
+<section class="band deep" id="list"><div class="in two"><div><h2>Clean a messy customer list</h2>
+<p>Add a CSV with names, emails and phone numbers. It joins repeated customers, fixes capital letters and spaces, and marks what a person should check. Nothing is thrown away: a second phone number goes in the Check column.</p>
+<label for="lf">Your list (CSV, column names in the first row)</label><input id="lf" type="file" accept=".csv,.tsv,.txt" style="font:16px Schibsted;max-width:100%;padding:10px 0">
+<label class="tick"><input type="checkbox" id="us" checked>Write phones the US and Canada way</label>
+<div class="row" style="margin-top:8px"><button class="btn" id="ldl" type="button">Download the clean list</button></div>
+<p class="small">Your file stays on your computer. Keep your original file too.</p></div>
+<div><p id="lm" role="status" style="margin:0 0 12px"></p><div class="list" id="lt" tabindex="0" role="region" aria-label="First rows of the clean list"></div></div></div></section>
+
+<section class="band star" id="prices"><div class="in"><h2>Want one of these set up for you?</h2><p>Fixed prices, from $50. The first step always runs on your own example, so you see it work before you pay for the whole job.</p><div class="row"><a class="btn" style="background:var(--ink);color:#fff" href="mailto:shahoudshahid652@gmail.com?subject=A%20job%20for%20you">Email me a job</a><a class="btn line" href="/Portfolio/#services">See all prices</a></div></div></section>
+<footer class="band deep" style="padding-block:28px"><div class="in">I build with AI tools and test every part before handing it over. The story and drawings are original.</div></footer>
+<script src="/Portfolio/report.js?v=3"></script><script src="/Portfolio/clean.js?v=3"></script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d',{willReadFrequently:true});
+$('page').innerHTML=['The falling star','In the garden','Up we go!','The wise owl','Across the sea','Turtle Island','The kind dragon','Snowy mountains','Blast off!','Home again'].map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+const P=[['Star yellow','#ffcc47'],['Sky blue','#7cc4ea'],['Leaf green','#7fc36f'],['Red','#ef6a55'],['Violet','#a88be0'],['Brown','#b9825a'],['Peach','#f7c9a5'],['White','#ffffff']];let pen=P[0][1],ready=false;
+$('pens').innerHTML=P.map((p,i)=>`<button type="button" id="p${i}" aria-label="${p[0]}" aria-pressed="${!i}" style="background:${p[1]}"></button>`).join('');
+$('pens').onclick=e=>{const b=e.target.closest('button');if(!b)return;pen=P[+b.id.slice(1)][1];for(const q of $('pens').children)q.setAttribute('aria-pressed',q==b)};
+function draw(){$('nm').textContent=($('who').value.trim()||'Your child')+' and the Lost Star';if(!ready)return;x.setTransform(2,0,0,2,0,0);const h=$('hair').value;window.drawPage(x,+$('page').value,h,h=='short'?'shirt':'dress',h=='long'||h=='curly',$('pet').value);x.setTransform(1,0,0,1,0,0);cv.hidden=false;$('wait').hidden=true}
+for(const i of['hair','pet','page'])$(i).onchange=draw;$('who').oninput=()=>{$('nm').textContent=($('who').value.trim()||'Your child')+' and the Lost Star'};
+document.addEventListener('penready',()=>{ready=true;draw()});
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),W=cv.width,H=cv.height,sx=(e.clientX-b.left)/b.width*W|0,sy=(e.clientY-b.top)/b.height*H|0,im=x.getImageData(0,0,W,H),d=im.data,c=[1,3,5].map(i=>parseInt(pen.slice(i,i+2),16)),k=(sy*W+sx)*4,o=[d[k],d[k+1],d[k+2]];
+ if(o[0]+o[1]+o[2]<200||o.every((v,i)=>v==c[i]))return;const seen=new Uint8Array(W*H),near=p=>{const q=p*4;return Math.abs(d[q]-o[0])+Math.abs(d[q+1]-o[1])+Math.abs(d[q+2]-o[2])<150},st=[sy*W+sx];
+ while(st.length){let p=st.pop();if(seen[p]||!near(p))continue;const y=p/W|0;let l=p,r=p;while(l>y*W&&!seen[l-1]&&near(l-1))l--;while(r<y*W+W-1&&!seen[r+1]&&near(r+1))r++;for(let i=l;i<=r;i++){seen[i]=1;if(y&&!seen[i-W])st.push(i-W);if(y<H-1&&!seen[i+W])st.push(i+W)}}
+ for(let i=0;i<W*H;i++)if(seen[i]){const q=i*4;for(let j=0;j<3;j++)d[q+j]=o[j]>8?Math.min(255,d[q+j]/o[j]*c[j]):c[j]}x.putImageData(im,0,0)};
+$('save').onclick=()=>{const a=document.createElement('a');a.download=($('who').value.trim().replace(/[^\p{L}\d -]/gu,'')||'my')+'-coloring-page.png';a.href=ready?cv.toDataURL():'/Portfolio/first.png';a.click()};
+// ad report
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),F=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
+function show(r){const M=r.money,t=(a,b,o)=>{if(!r.hasOld||!b)return'No earlier week';const c=r.ch(a,b);return c==0?'Same as last week':`${c>0?'Up':'Down'} ${Math.abs(c)}% on last week`},top=Math.max(...r.campaigns.map(c=>c.now.spend),1);
+ $('rep').innerHTML=`<h3>Ad report, ${F(r.start)} to ${F(r.end)}</h3><div class="kpi">${[['Spent',M(r.now.spend),t(r.now.spend,r.old.spend)],['Clicks',r.now.clicks.toLocaleString('en-US'),t(r.now.clicks,r.old.clicks)],['Results',Math.round(r.now.results*10)/10,t(r.now.results,r.old.results)],['Cost per result',r.cpr?M(r.cpr):'None yet',r.cpr&&r.cprOld?t(r.cpr,r.cprOld):'']].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('')}</div>${r.notes.length?`<ul class="notes">${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<div style="margin-top:14px"><div class="bar"><strong>Campaign</strong><strong>Spent this week</strong><span><strong>Cost per result</strong></span></div>${r.campaigns.slice(0,12).map(c=>`<div class="bar"><span>${esc(c.name)}<br><span class="small">${c.src}</span></span><span><i class="${c.now.spend&&!c.now.results?'g':''}" style="width:${c.now.spend/top*70}%"></i>${M(c.now.spend)}</span><span>${c.cpr?M(c.cpr):c.now.spend?'No results':'Not running'}</span></div>`).join('')}</div>`}
+const S=[['Google','Brand search',38,16,3.1,2.9],['Google','Winter boots',92,61,3.4,2.2],['Meta','New visitors video',74,120,1.6,1.9],['Meta','Came back, did not buy',21,34,1.5,1.7],['Meta','Gift guide',43,52,.6,0]],rows=[];
+for(let i=0;i<14;i++)for(const[s,c,sp,cl,a,b]of S){const w=1+.12*Math.sin(i*1.7+c.length);rows.push({src:s,d:Date.UTC(2026,11,7+i),c,spend:sp*w*(i>6?1.08:1),clicks:Math.round(cl*w),results:Math.round((i<7?a:b)*w),value:0})}
+show(AdReport.build(rows));
+$('csv').onchange=async e=>{const all=[],w=[];try{for(const f of e.target.files){const r=AdReport.read(await f.text(),f.name);all.push(...r.rows);w.push(`${r.src}: ${r.rows.length} rows${r.bad?`, ${r.bad} skipped because the date was unclear`:''}`)}if(!all.length)return;show(AdReport.build(all));$('msg').className='small';$('msg').textContent='Your data. '+w.join('. ')+'.'}catch(x){$('msg').className='small err';$('msg').textContent=x.message}};
+$('print').onclick=()=>print();
+// list cleaner
+let raw='Name,Email,Phone\nANNA LEE,Anna.Lee@example.com ,\nAnna Lee,anna.lee@example.com,555 201 3344\ntom  mckay,tom@gmial.com,5552017788\nRosa Diaz,rosa@example.com,(555) 201-9000\nrosa diaz,rosa@example.com,555-201-9111\nBen Ito,ben.example.com,555 201 4',own=false,done;
+function tidy(){try{done=ListCleaner.clean(raw,{us:$('us').checked});const t=done.table,p=(n,w)=>n.toLocaleString('en-US')+' '+w+(n==1?'':'s');$('lm').className='';$('lm').textContent=`${own?'Your list':'Sample list'}: ${p(done.rows,'row')} became ${p(done.left,'customer')}. ${p(done.fixed,'cell')} tidied, ${p(done.flagged,'row')} to check.`;
+ $('lt').innerHTML=`<table><thead><tr>${t[0].map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.slice(1,9).map(r=>`<tr>${r.map((v,i)=>`<td${v&&i==r.length-1?' class="ck"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;$('ldl').disabled=false}catch(x){done=null;$('ldl').disabled=true;$('lt').innerHTML='';$('lm').textContent=x.message}}
+$('lf').onchange=async e=>{const f=e.target.files[0];if(!f)return;raw=await f.text();own=true;tidy()};$('us').onchange=tidy;
+$('ldl').onclick=()=>{if(!done)return;const a=document.createElement('a');a.download='clean-list.csv';a.href=URL.createObjectURL(new Blob([done.csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};tidy();
+}</script>
+<script src="/Portfolio/brython.min.js" defer></script>
+<script>addEventListener('load',()=>fetch('/Portfolio/book.py').then(r=>r.text()).then(t=>{__BRYTHON__.runPythonSource(t,'book')}).catch(()=>{}));</script>
+</body></html>
