@@ -1,4 +1,4 @@
-import{TPL}from'./tpl.js?v=d1d34c4';import{RULES,check,build}from'./gen.js?v=d1d34c4';
+import{TPL}from'./tpl.js?v=a465d2e';import{RULES,check,build}from'./gen.js?v=a465d2e';
 const $=i=>document.getElementById(i),form=$('form'),vals=()=>{const v={};for(const e of form.elements)if(e.name)v[e.name]=e.type==='checkbox'?e.checked:e.value;return v};let code='';
 function run(show){const v=vals(),bad=check(v);for(const k in RULES){const e=form.elements[k],n=$('e-'+k),b=bad[k]&&(show||e.dataset.t);e.setAttribute('aria-invalid',b?'true':'false');n.textContent=b?bad[k]:''}
  const ok=!Object.keys(bad).length;$('out').hidden=!ok;code=ok?build(TPL,v):'';$('code').textContent=ok?code:'Fill in the form and your script appears here.';$('copy').disabled=$('down').disabled=!ok;if(ok)$('state').textContent=`Ready. ${code.split('\n').length} lines, read-only.`;else $('state').textContent='';return ok}
