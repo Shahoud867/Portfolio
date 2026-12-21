@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try the tools, by Shahoud Shahid</title>
-<meta name="description" content="Working examples: personalized books made from Shopify orders, text follow-up for service companies, weekly ad reports and customer list clean-up. Fixed prices.">
+<meta name="description" content="Working examples: personalized books made from Shopify orders, video ads from product photos, text follow-up for service companies, weekly ad reports and customer list clean-up. Fixed prices.">
 <link rel="icon" href="/Portfolio/icon.svg" type="image/svg+xml"><link rel="canonical" href="https://shahoud867.github.io/Portfolio/tools/"><meta property="og:title" content="Try the tools, by Shahoud Shahid"><meta property="og:description" content="Make a coloring book page, read your ad spend, clean a customer list. Free, in your browser."><meta property="og:image" content="https://shahoud867.github.io/Portfolio/share.jpg"><meta name="twitter:card" content="summary_large_image">
 
 <style>
@@ -31,7 +31,7 @@ video{width:100%;border-radius:10px;display:block;background:#000}ul{padding-lef
 .err{color:#a32512;font-weight:600}footer{font-size:15px}
 .list{background:#fff;color:var(--ink);border-radius:10px;padding:18px;overflow-x:auto}.list table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}.list th,.list td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;white-space:nowrap}.list tr+tr td{border-top:1px solid #d5dfe1}.list td.ck{background:var(--star);padding-left:8px;white-space:normal;min-width:150px}
 .tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}.tick input{width:22px;height:22px;accent-color:var(--star)}
-@media(max-width:1060px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0}.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);margin:30px 0 6px}.reel video{height:auto;aspect-ratio:9/16;object-fit:cover}figcaption{margin-top:8px;font-weight:600}@media(max-width:640px){.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding-inline:18px}.reel figure{flex:0 0 66vw;scroll-snap-align:center}}@media(max-width:1060px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.two,.deep .two,.price{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.maker{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -65,6 +65,13 @@ nav{position:absolute;z-index:5;top:16px;right:max(5vw,18px);display:flex;gap:2p
 <p>It runs in your own n8n and Twilio accounts, so you own all of it.</p>
 <p class="small">28 of 28 tests passed. The text service in the video is simulated, so no real phone was messaged.</p></div>
 </div></section>
+
+<section class="band" id="video"><div class="in"><div class="two" style="align-items:start"><div><h2>Three video ads from your own photos</h2>
+<p>Send up to six photos of one product and the facts about it. You get three short ads, each in three sizes: tall, feed and square. That is nine videos, ready to upload.</p></div>
+<div><ul style="margin-top:0"><li>Each ad starts from a different idea. It is not one ad with three headlines.</li><li>Your product looks the way it does in your photos. No AI redraws it.</li><li>I only write claims that you can prove.</li><li>A new price, word or language is a quick change, because the ads are built with code.</li></ul></div></div>
+<div class="reel"><figure><video controls playsinline preload="none" poster="/Portfolio/ads/cold.jpg" src="/Portfolio/ads/cold.mp4" width="1080" height="1920" aria-label="Ad: a mug of coffee goes cold through a meeting and a call, then the murn cup lands with the words Still hot."></video><figcaption>The problem</figcaption></figure><figure><video controls playsinline preload="none" poster="/Portfolio/ads/day.jpg" src="/Portfolio/ads/day.mp4" width="1080" height="1920" aria-label="Ad: the clock runs from 7:00 to 15:00 while the sun moves and the cup keeps steaming."></video><figcaption>The proof</figcaption></figure><figure><video controls playsinline preload="none" poster="/Portfolio/ads/pick.jpg" src="/Portfolio/ads/pick.mp4" width="1080" height="1920" aria-label="Ad: four cup colors, each with one fact, then all four together."></video><figcaption>The choice</figcaption></figure></div>
+<p class="small">murn is a brand I made up, so its claims are made up too. No client ordered these samples. I can’t promise that an ad will sell.</p>
+<div class="row"><a class="btn" href="mailto:shahoudshahid652@gmail.com?subject=Three%20video%20ads">Email me your product</a><span>$120 for one product. You see the first ad before you pay.</span></div></div></section>
 
 <section class="band" id="ads"><div class="in"><div class="two noprint" style="align-items:end"><div><h2>Know which ad to check on Monday</h2><p>Add your daily exports from Google Ads and Meta Ads. Your files stay on your computer: this page reads them in your browser and sends nothing.</p></div>
 <div><label for="csv">Your export files (CSV, split by day)</label><input id="csv" type="file" accept=".csv,.tsv,.txt" multiple style="font:16px Schibsted;max-width:100%;padding:10px 0"><div class="row" style="margin-top:8px"><button class="btn line" id="print" type="button">Print or save as PDF</button></div><p id="msg" class="small" role="status">Showing sample data for an invented shop.</p></div></div>
