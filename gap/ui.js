@@ -1,4 +1,4 @@
-import*as E from'./engine.js?v=85421b8';import{CAUSES}from'./causes.js?v=85421b8';import*as S from'./sample.js?v=85421b8';
+import*as E from'./engine.js?v=dc2116b';import{CAUSES}from'./causes.js?v=dc2116b';import*as S from'./sample.js?v=dc2116b';
 const $=i=>document.getElementById(i),h=(t,p={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(p))n==='on'?Object.entries(v).forEach(([x,f])=>e.addEventListener(x,f)):n in e&&n!=='list'?e[n]=v:e.setAttribute(n,v);e.append(...k.filter(x=>x!=null));return e},
  s=(t,p={},...k)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[n,v]of Object.entries(p))e.setAttribute(n,v);e.append(...k);return e};
 const LABEL={cost:'Cost',clicks:'Clicks',impressions:'Impressions',conversions:'Conversions'},FIELD={date:'Date',campaign:'Campaign',...LABEL};
